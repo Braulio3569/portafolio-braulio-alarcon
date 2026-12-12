@@ -304,119 +304,9 @@ window.addEventListener(
 
 scheduleScroll();
 
-/* ==========================================
-   05. CONTROL DE MOVIMIENTO
-   ========================================== */
-
-const motionButton =
-    document.querySelector('#motion');
-
-const motionPreference = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-);
-
-const root = document.documentElement;
-
-let manualMotionOff = false;
-
-/* Recuperar preferencia del usuario */
-
-try {
-    manualMotionOff =
-        localStorage.getItem('ba-motion-off')
-        === 'true';
-} catch {
-    manualMotionOff = false;
-}
-
-function isMotionReduced() {
-
-    return (
-        manualMotionOff ||
-        motionPreference.matches
-    );
-}
-
-function updateMotionControl() {
-
-    const reduced = isMotionReduced();
-
-    root.classList.toggle(
-        'motion-off',
-        reduced
-    );
-
-    if (motionButton) {
-
-        motionButton.setAttribute(
-            'aria-pressed',
-            String(reduced)
-        );
-
-        motionButton.disabled =
-            motionPreference.matches;
-
-        motionButton.textContent =
-            motionPreference.matches
-                ? 'Movimiento reducido por el sistema'
-                : reduced
-                    ? 'Restaurar movimiento'
-                    : 'Reducir movimiento';
-    }
-
-    if (reduced) {
-
-        document
-            .querySelectorAll('.ba-pending')
-            .forEach(element => {
-
-                element.classList.remove(
-                    'ba-pending'
-                );
-
-                element.classList.add(
-                    'ba-visible'
-                );
-            });
-    }
-}
-
-if (motionButton) {
-
-    motionButton.addEventListener('click', () => {
-
-        manualMotionOff = !manualMotionOff;
-
-        try {
-            localStorage.setItem(
-                'ba-motion-off',
-                String(manualMotionOff)
-            );
-        } catch {
-            // La página funciona sin almacenamiento.
-        }
-
-        updateMotionControl();
-    });
-}
-
-/* Respetar la configuración del dispositivo */
-
-if (motionPreference.addEventListener) {
-
-    motionPreference.addEventListener(
-        'change',
-        updateMotionControl
-    );
-
-} else if (motionPreference.addListener) {
-
-    motionPreference.addListener(
-        updateMotionControl
-    );
-}
-
-updateMotionControl();
+/* Movimiento automático */
+document.querySelector("#motion")?.remove();
+document.documentElement.classList.remove("motion-off");
 
 /* ==========================================
    06. ANIMACIONES AL DESPLAZARSE
@@ -425,7 +315,6 @@ updateMotionControl();
 function initReveal() {
 
     if (
-        isMotionReduced() ||
         !('IntersectionObserver' in window)
     ) {
         return;

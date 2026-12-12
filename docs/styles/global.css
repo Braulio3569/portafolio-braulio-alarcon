@@ -1270,37 +1270,10 @@ footer #motion {
 }
 
 
-/* ==========================================
-   21. ACCESIBILIDAD
-   ========================================== */
-
-html.motion-off {
-    scroll-behavior: auto !important;
-}
-
-.motion-off *,
-.motion-off *::before,
-.motion-off *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-}
-
+/* Control de desplazamiento accesible */
 @media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto !important;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
+    html { scroll-behavior: auto; }
 }
-
 
 /* ==========================================
    FIN — BA GLOBAL CSS V1.2.1

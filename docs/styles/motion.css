@@ -465,33 +465,3 @@ nav a:active {
     }
 }
 
-/* ==========================================
-   14. ACCESIBILIDAD
-   ========================================== */
-
-.motion-off *,
-.motion-off *::before,
-.motion-off *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-}
-
-.motion-off .ba-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-    .ba-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-}
