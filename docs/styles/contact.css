@@ -1,0 +1,327 @@
+/* ==========================================
+   BA V1.2.17 — CONTACTO PROFESIONAL
+   ========================================== */
+
+.ba-contact {
+    padding: clamp(36px,5vw,72px) 6%;
+    background:
+        radial-gradient(ellipse at 8% 25%,#19374540,transparent 60%),
+        radial-gradient(ellipse at 95% 90%,#39274e65,transparent 65%),
+        #090b12;
+}
+
+.ba-contact h2 {
+    margin: 12px 0 30px;
+}
+
+.ba-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* IDENTIDAD PROFESIONAL */
+
+.ba-contact-identity {
+    padding: clamp(22px,3vw,36px);
+    border: 1px solid #68e4f440;
+    border-radius: 24px;
+    background: linear-gradient(135deg,#152932,#151925 65%,#211c31);
+    box-shadow: 0 0 30px #68e4f409;
+}
+
+.ba-contact-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ba-contact-logo {
+    position: relative;
+    width: clamp(85px,8vw,120px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.ba-contact-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: ba-logo-life 3s ease-in-out infinite;
+}
+
+.ba-contact-logo::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid transparent;
+    border-top-color: #68e4f4;
+    border-bottom-color: #ec8eda;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: ba-logo-orbit 5s linear infinite;
+}
+
+.ba-contact-header h3 {
+    font-size: clamp(23px,2.7vw,39px);
+    letter-spacing: -.045em;
+    line-height: 1.2;
+    margin: 10px 0 5px;
+}
+
+.ba-contact-profession {
+    font-size: 15px;
+    color: var(--mut);
+}
+
+.ba-contact-header small {
+    display: block;
+    color: #8aa9ff;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.ba-contact-message {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff20;
+}
+
+.ba-contact-message p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.ba-contact-message strong {
+    font-size: 14px;
+    font-weight: 550;
+}
+
+/* CANALES DE CONTACTO */
+
+.ba-contact-channels {
+    display: grid;
+    gap: 12px;
+}
+
+.ba-channel {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 20px 24px;
+    border: 1px solid color-mix(in srgb,var(--channel) 32%,transparent);
+    border-radius: 17px;
+    background: linear-gradient(125deg,var(--channel-bg),#151925);
+    transition: transform .3s,box-shadow .3s,border-color .3s;
+}
+
+.ba-email {
+    --channel: #68e4f4;
+    --channel-bg: #162b35;
+}
+
+.ba-linkedin {
+    --channel: #8aa9ff;
+    --channel-bg: #202b43;
+}
+
+.ba-cv {
+    --channel: #b7a0ff;
+    --channel-bg: #2b223d;
+}
+
+.ba-channel > svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--channel);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ba-channel > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.ba-channel h3 {
+    font-size: 16px;
+    margin: 0 0 3px;
+}
+
+.ba-channel p,
+.ba-channel div > a {
+    color: var(--mut);
+    font-size: 13px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ba-channel-arrow {
+    color: var(--channel);
+    font-size: 23px;
+}
+
+#ba-copy-email {
+    color: var(--channel);
+    padding: 8px;
+    border: 1px solid #68e4f435;
+    border-radius: 9px;
+}
+
+#ba-copy-email svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+#ba-copy-status {
+    position: absolute;
+    bottom: 3px;
+    right: 12px;
+    font-size: 10px;
+    color: #87d9b6;
+}
+
+@media (hover:hover) {
+    .ba-channel:hover {
+        border-color: var(--channel);
+        box-shadow: 0 5px 24px color-mix(in srgb,var(--channel) 15%,transparent);
+        transform: translateY(-2px);
+    }
+
+    #ba-copy-email:hover {
+        background: #68e4f418;
+    }
+}
+
+/* PIE DE PÁGINA */
+
+.ba-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 6%;
+}
+
+.ba-footer strong {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.ba-footer small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.ba-back-top {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #b7a0ff55;
+    border-radius: 12px;
+    color: var(--purple);
+    background: #b7a0ff0c;
+    font-size: 21px;
+    transition: background .25s,box-shadow .25s;
+}
+
+.ba-back-top:hover {
+    background: #b7a0ff20;
+    box-shadow: 0 0 18px #b7a0ff25;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:1000px) {
+    .ba-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:520px) {
+    .ba-contact {
+        padding: 36px 6%;
+    }
+
+    .ba-contact h2 {
+        margin-bottom: 22px;
+    }
+
+    .ba-contact-grid {
+        gap: 16px;
+    }
+
+    .ba-contact-identity {
+        padding: 20px 17px;
+        border-radius: 18px;
+    }
+
+    .ba-contact-header {
+        gap: 13px;
+    }
+
+    .ba-contact-logo {
+        width: 68px;
+    }
+
+    .ba-contact-header .available {
+        font-size: 10px;
+    }
+
+    .ba-contact-header h3 {
+        font-size: 24px;
+    }
+
+    .ba-contact-profession {
+        font-size: 13px;
+    }
+
+    .ba-contact-message p {
+        font-size: 14px;
+    }
+
+    .ba-channel {
+        padding: 16px 13px;
+        gap: 11px;
+        border-radius: 14px;
+    }
+
+    .ba-channel > svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .ba-channel h3 {
+        font-size: 14px;
+    }
+
+    .ba-channel p,
+    .ba-channel div > a {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .ba-contact-logo img,
+    .ba-contact-logo::before {
+        animation: none;
+    }
+}
+
+/* FIN — BA CONTACT */

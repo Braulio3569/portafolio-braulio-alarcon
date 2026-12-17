@@ -9,105 +9,26 @@
    01. INFORMACIÓN DE PROYECTOS
    ========================================== */
 
+/* BA — Expedientes profesionales: contenido y galería */
+/* BA — Expedientes profesionales: contenido y galería */
+/* BA — Expedientes profesionales: contenido y galería */
 const data = [
-    [
-        'Fundación MSUD Chile',
-        'Práctica profesional · 2026',
-        'Participación en el desarrollo de soluciones web y herramientas digitales institucionales, documentación y pruebas.',
-        'Astro|JavaScript|Firebase',
-        '⌘'
-    ],
-    [
-        'Calculadora MSUD Android',
-        'Práctica profesional · 2026',
-        'Desarrollo de una aplicación Android para facilitar el cálculo de leucina, con apoyo de IA y pruebas en dispositivo.',
-        'Kotlin|Android',
-        '▯'
-    ],
-    [
-        'VAREKTA',
-        'Proyecto académico grupal',
-        'Participación en el módulo Bodega, arquitectura, documentación técnica, verificación de alcances y registro de defectos.',
-        'Python|PyQt6|SQLite',
-        '◇'
-    ],
-    [
-        'Laboratorio SOC N1',
-        'Aprendizaje personal en curso',
-        'Prácticas de fundamentos de seguridad, Linux, Windows y SSH. No representa experiencia laboral en un SOC.',
-        'Linux|Windows|SSH',
-        '◎'
-    ]
+ {title:'Fundación MSUD Chile', type:'Práctica profesional · 2026', color:'#68e4f4', desc:'Desarrollé el sitio web institucional desde cero durante mi práctica profesional, con el objetivo de facilitar el acceso a información y herramientas digitales para las familias.', tasks:['Páginas públicas y organización de contenidos.','Panel administrativo, autenticación y permisos.','Reglas de Firestore, pruebas y documentación.','Configuración DNS y despliegues en entornos diferenciados.'], learning:'Integración de servicios web, análisis de necesidades institucionales y control de accesos.', tech:['Astro','TypeScript','Firebase','Firestore','Cloudflare','Git'], note:'Capturas reales del sitio público · diciembre de 2026.', url:'https://msudchile.cl/', images:[['Inicio','msud/inicio'],['Familias','msud/familias'],['Recursos','msud/recursos'],['Calculadora web','msud/calculadora']]},
+ {title:'Calculadora MSUD Android', type:'Práctica profesional · 2026', color:'#8aa9ff', desc:'Desarrollé una aplicación Android de apoyo al cálculo de leucina, con consulta de alimentos, cantidades y recetas. La aplicación fue instalada y probada en un dispositivo físico.', tasks:['Diseño de navegación e interfaz móvil.','Selección de alimentos y cálculo de cantidades.','Consulta de recetas y cálculo por ingrediente.','Compilación de APK, instalación y pruebas.'], learning:'Diseño de soluciones móviles, validación de flujos y pruebas en dispositivos reales.', tech:['Flutter','Dart','Android SDK','ADB'], note:'Capturas reales de una versión de desarrollo. Herramienta de apoyo; no sustituye indicaciones clínicas.', url:'https://msudchile.cl/recursos/', images:[['Recetario','android/recetario'],['Detalle de receta','android/receta'],['Cálculo por ingrediente','android/ingredientes']]},
+ {title:'VAREKTA Bodega', type:'Proyecto académico grupal de título · 2026', color:'#b7a0ff', desc:'Sistema de gestión de inventario y punto de venta. Mi participación se centró en el módulo Bodega, con una base de datos SQLite local compartida con POS.', tasks:['Gestión de productos, stock e inventario cíclico.','Órdenes de compra, recepciones y transferencias.','Roles y permisos, documentación técnica y QA.','Verificación de alcances y registro de defectos.'], learning:'Lógica de negocio, arquitectura modular, integridad de datos y validación de software.', tech:['Python','PyQt6','SQLite','Git','QA'], note:'Reconstrucciones visuales generadas con IA del proyecto académico; datos ilustrativos, no capturas originales.', images:[['Dashboard','varekta/dashboard'],['Productos','varekta/productos'],['Órdenes de compra','varekta/compras'],['Inicio de sesión','varekta/login']]},
+ {title:'Laboratorio SOC N1', type:'Proyecto personal · En construcción', color:'#ec8eda', desc:'Actualmente estoy construyendo un laboratorio SIEM para practicar la identificación de códigos e identificadores de alertas, analizar registros asociados, obtener evidencias y documentar investigaciones.', tasks:['Identificar alertas y comprender su origen.','Analizar eventos y registros asociados.','Recopilar y organizar evidencias.','Documentar hallazgos y practicar la respuesta inicial.'], learning:'Mi objetivo es desarrollar criterio técnico y prepararme para desempeñarme mejor frente a una alerta como futuro analista SOC N1.', tech:['SIEM (en aprendizaje)','Linux','Windows','SSH'], note:'Flujo conceptual de aprendizaje previsto. No representa un SIEM operativo ni experiencia laboral en un SOC.', images:[]}
 ];
-
-/* ==========================================
-   02. EXPEDIENTES INTERACTIVOS
-   ========================================== */
-
-const tabs = [
-    ...document.querySelectorAll('.folder')
-];
-
+const tabs = [...document.querySelectorAll('.folder')];
 const dossier = document.querySelector('#dossier');
-
 function select(i) {
-
-    if (!data[i] || !dossier) return;
-
-    tabs.forEach((tab, j) => {
-        tab.setAttribute(
-            'aria-selected',
-            String(i === j)
-        );
-
-        tab.tabIndex = i === j ? 0 : -1;
-    });
-
-    const p = data[i];
-
-    dossier.setAttribute(
-        'aria-labelledby',
-        `t${i}`
-    );
-
-    dossier.innerHTML = `
-        <div class="split">
-
-            <div>
-
-                <span class="eyebrow">
-                    EXPEDIENTE 0${i + 1} / ${p[1]}
-                </span>
-
-                <h3>${p[0]}</h3>
-
-                <p>${p[2]}</p>
-
-                <div class="tags">
-                    ${p[3]
-                        .split('|')
-                        .map(technology =>
-                            `<span class="tag">
-                                ${technology}
-                            </span>`
-                        )
-                        .join('')}
-                </div>
-
-                <p style="font-size:12px">
-                    Galería de evidencias: pendiente
-                    de incorporar capturas auténticas.
-                </p>
-
-            </div>
-
-            <div class="symbol" aria-hidden="true">
-                ${p[4]}
-            </div>
-
-        </div>
-    `;
+ if (!data[i] || !dossier) return;
+ tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;});
+ const p=data[i]; dossier.setAttribute('aria-labelledby',`t${i}`); dossier.classList.add('ba-project'); dossier.dataset.project=String(i); dossier.style.setProperty('--project-accent',p.color);
+ const gallery=p.images.length?`<figure class="ba-evidence"><a class="ba-evidence-main" target="_blank" rel="noopener" href="assets/proyectos/${p.images[0][1]}.webp"><img alt="${p.images[0][0]} — ${p.title}" src="assets/proyectos/${p.images[0][1]}${i===0?'-vista':''}.webp"></a><figcaption>${p.images[0][0]} · Abrir imagen ampliada ↗</figcaption><div class="ba-evidence-thumbs" aria-label="Galería">${p.images.map(([label,path],j)=>`<button type="button" data-photo="${j}" aria-pressed="${j===0}" title="${label}"><img loading="lazy" alt="" src="assets/proyectos/${path}${i===0?'-vista':''}.webp"><span>${label}</span></button>`).join('')}</div><small>${p.note}</small></figure>`:`<div class="ba-soc-flow"><span class="eyebrow">Flujo de análisis previsto</span>${['01 · Identificar alerta','02 · Analizar registros','03 · Recopilar evidencias','04 · Documentar hallazgos'].map(x=>`<div>${x}</div>`).join('')}<small>${p.note}</small></div>`;
+ dossier.innerHTML=`<div class="ba-project-layout"><div class="ba-project-copy"><span class="eyebrow ba-project-type">EXPEDIENTE 0${i+1} / ${p.type}</span><h3>${p.title}</h3><p>${p.desc}</p><h4>${i===3?'Objetivos de práctica':'Mi participación'}</h4><ul>${p.tasks.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${i===3?'Objetivo profesional':'Aprendizajes'}</h4><p>${p.learning}</p><h4>Herramientas utilizadas</h4><p class="ba-tool-level">${i===3?'Conocimiento básico · SIEM en aprendizaje':'Conocimiento básico'}</p><div class="tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>${p.url?`<a class="btn ba-project-link" href="${p.url}" target="_blank" rel="noopener noreferrer">${i===0?'Visitar sitio institucional':'Consultar aplicación'} ↗</a>`:''}</div>${gallery}</div>`;
+ dossier.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>{const [label,path]=p.images[Number(b.dataset.photo)];const link=dossier.querySelector('.ba-evidence-main');link.href=`assets/proyectos/${path}.webp`;const img=link.querySelector('img');img.src=`assets/proyectos/${path}${i===0?'-vista':''}.webp`;img.alt=`${label} — ${p.title}`;dossier.querySelector('figcaption').textContent=`${label} · Abrir imagen ampliada ↗`;dossier.querySelectorAll('[data-photo]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));}));
 }
+
 
 /* Selección mediante mouse o pantalla táctil */
 

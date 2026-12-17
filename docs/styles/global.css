@@ -1,6 +1,6 @@
 /* ==========================================
    BA — PORTAFOLIO PROFESIONAL
-   GLOBAL CSS V1.2.1
+   GLOBAL CSS V1.2.6 — CONSOLIDADO
    Sistema de diseño y arquitectura visual
    ========================================== */
 
@@ -433,29 +433,7 @@ main {
     border-color: #cf9be63c;
 }
 
-.photo-id {
-    position: absolute;
 
-    z-index: 2;
-
-    bottom: 20px;
-    left: -20px;
-
-    background: #101625e8;
-    border: 1px solid #c8bcf84a;
-    border-radius: 13px;
-
-    padding: 13px 18px;
-
-    backdrop-filter: blur(12px);
-
-    box-shadow: 0 10px 30px #0005;
-}
-
-.photo-id b {
-    display: block;
-    font-size: 14px;
-}
 
 
 /* ==========================================
@@ -734,17 +712,467 @@ footer {
     border-top: 1px solid var(--line);
 }
 
-footer #motion {
-    max-width: 100%;
+/* ==========================================
+   18. PERFIL PROFESIONAL
+   ========================================== */
+
+.ba-profile {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 95% 30%,
+            #19374530,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 5% 100%,
+            #30204425,
+            transparent 55%
+        );
 }
 
+.ba-profile-intro {
+    max-width: 900px;
+    margin-bottom: 32px;
+}
+
+.ba-profile-intro p {
+    font-size: 16px;
+    line-height: 1.85;
+    margin: 0 0 16px;
+}
+
+/* CIBERSEGURIDAD — TARJETA PRINCIPAL */
+
+.ba-security {
+    position: relative;
+    overflow: hidden;
+
+    padding: 30px 35px;
+    border: 1px solid #68e4f470;
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            #1c62743d,
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #142630,
+            #111824 65%,
+            #1b2033
+        );
+
+    box-shadow:
+        0 0 30px #68e4f410,
+        inset 0 1px 0 #68e4f425;
+
+    transition:
+        border-color .35s,
+        box-shadow .35s;
+}
+
+.ba-security:hover {
+    border-color: #68e4f4;
+    box-shadow: 0 0 40px #68e4f425;
+}
+
+.ba-security-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.ba-security-icon {
+    display: grid;
+    place-items: center;
+
+    width: 82px;
+    height: 82px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #68e4f455;
+    border-radius: 23px;
+
+    background: linear-gradient(
+        145deg,
+        #68e4f425,
+        #68e4f406
+    );
+
+    color: var(--cyan);
+}
+
+.ba-security-icon svg {
+    width: 45px;
+    height: 45px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ba-focus-label {
+    display: block;
+
+    color: var(--cyan);
+
+    font: 10px/1.6 monospace;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.ba-security h3 {
+    font-size: clamp(28px, 3.5vw, 49px);
+    letter-spacing: -.045em;
+    line-height: 1.15;
+    margin: 7px 0;
+}
+
+.ba-security-subtitle {
+    color: #b4c8da;
+    font-size: 14px;
+}
+
+.ba-security > p {
+    margin: 25px 0 15px;
+    font-size: 15px;
+}
+
+/* MONITOREO VISUAL DECORATIVO */
+
+.ba-monitor {
+    position: relative;
+    overflow: hidden;
+    height: 85px;
+
+    border-top: 1px solid #68e4f418;
+    border-bottom: 1px solid #68e4f418;
+    border-radius: 8px;
+
+    background: #090f1950;
+}
+
+.ba-monitor svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.ba-monitor-grid {
+    fill: none;
+    stroke: #68e4f412;
+    stroke-width: 1;
+}
+
+.ba-monitor-line {
+    fill: none;
+    stroke: #68e4f4;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    filter: drop-shadow(
+        0 0 5px #68e4f480
+    );
+}
+
+.ba-monitor-scan {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 22%;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #68e4f418,
+        #68e4f445,
+        transparent
+    );
+}
+
+.ba-security-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 18px;
+
+    font-size: 12px;
+    color: #a8c5c9;
+}
+
+.ba-security-status span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #87d9b6;
+
+    box-shadow: 0 0 9px #87d9b680;
+}
+
+/* OTRAS ÁREAS PROFESIONALES */
+
+.ba-other-heading {
+    margin: 32px 0 16px;
+}
+
+.ba-opportunities {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.ba-area {
+    position: relative;
+    overflow: hidden;
+
+    padding: 24px 20px;
+    min-width: 0;
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--area-tint),
+            #151925 80%
+        );
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.ba-qa {
+    --area-color: #b7a0ff;
+    --area-tint: #272139;
+    --area-glow: #b7a0ff25;
+}
+
+.ba-support {
+    --area-color: #8aa9ff;
+    --area-tint: #1e2a40;
+    --area-glow: #8aa9ff25;
+}
+
+.ba-database {
+    --area-color: #ec8eda;
+    --area-tint: #312037;
+    --area-glow: #ec8eda25;
+}
+
+.ba-development {
+    --area-color: #68e4f4;
+    --area-tint: #183038;
+    --area-glow: #68e4f425;
+}
+
+.ba-area svg {
+    width: 29px;
+    height: 29px;
+
+    fill: none;
+    stroke: var(--area-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ba-area h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 15px 0 6px;
+}
+
+.ba-area p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    color: var(--mut);
+}
 
 /* ==========================================
-   18. TABLETS Y PANTALLAS INTERMEDIAS
+   19. INTERACCIÓN CON CURSOR
+   ========================================== */
+
+@media (hover: hover) {
+    .ba-area:hover {
+        transform: translateY(-5px);
+        border-color: var(--area-color);
+        box-shadow: 0 8px 25px var(--area-glow);
+    }
+}
+
+/* ==========================================
+   20. ESCRITORIO
+   ========================================== */
+
+@media (min-width: 851px) {
+    .top {
+        padding: 16px 5%;
+    }
+
+    .hero {
+        min-height: calc(100svh - 85px);
+        padding: 28px 6% 50px;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+        gap: clamp(30px, 4vw, 65px);
+        align-items: center;
+        padding-top: 12px;
+        padding-bottom: 35px;
+        column-gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: clamp(60px, 7.2vw, 118px);
+        line-height: .92;
+        margin: 16px 0 18px;
+    }
+
+    .hero h2 {
+        font-size: clamp(21px, 2.1vw, 30px);
+        font-weight: 600;
+        margin: 0 0 18px;
+        margin-bottom: 14px;
+    }
+
+    .hero p {
+        font-size: 16px;
+        max-width: 620px;
+        line-height: 1.65;
+        margin: 10px 0;
+    }
+
+    .hero .buttons {
+        margin: 18px 0 12px;
+    }
+
+    .hero .portrait-zone {
+        width: 100%;
+        margin: auto;
+        max-width: min(420px, 52svh);
+        top: -35px;
+    }
+
+    .hero .photo {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+        border-radius: 48% 48% 19px 19px;
+    }
+
+    .hero .ribbon {
+        height: 150px;
+    }
+
+    #sobre {
+        padding: 24px 6% 30px;
+    }
+
+    .ba-profile h2 {
+        font-size: clamp(36px, 4vw, 52px);
+        margin: 6px 0 14px;
+    }
+
+    .ba-profile-intro {
+        max-width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .ba-profile-intro p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 8px;
+    }
+
+    .ba-security {
+        border-radius: 20px;
+        padding: 18px 26px;
+    }
+
+    .ba-security-header {
+        gap: 20px;
+    }
+
+    .ba-security-icon {
+        border-radius: 18px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .ba-security-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .ba-security h3 {
+        font-size: clamp(30px, 3vw, 40px);
+        margin: 4px 0;
+    }
+
+    .ba-security > p {
+        font-size: 14px;
+        margin: 12px 0 10px;
+    }
+
+    .ba-monitor {
+        height: 45px;
+    }
+
+    .ba-security-status {
+        margin-top: 10px;
+    }
+
+    .ba-other-heading {
+        margin: 16px 0 10px;
+    }
+
+    .ba-area {
+        padding: 14px 18px;
+    }
+
+    .ba-area h3 {
+        margin: 8px 0 4px;
+    }
+}
+
+/* ==========================================
+   21. TABLETS — TARJETAS DE PERFIL
+   ========================================== */
+
+@media (max-width: 1000px) {
+    .ba-opportunities {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   22. TABLETS Y PANTALLAS INTERMEDIAS
    ========================================== */
 
 @media (max-width: 850px) {
-
     aside {
         width: 72px;
     }
@@ -758,26 +1186,12 @@ footer #motion {
         margin-left: 72px;
     }
 
-    /* Nombre y retrato antes de la descripción */
-
     .hero {
-        grid-template-columns:
-            minmax(0, 1.15fr)
-            minmax(0, .85fr);
-
-        grid-template-areas:
-            "status status"
-            "name portrait"
-            "degree portrait"
-            "description description"
-            "actions actions"
-            "location location";
-
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        grid-template-areas: "status status" "name portrait" "degree portrait" "description description" "actions actions" "location location";
         min-height: auto;
-
         column-gap: 24px;
         row-gap: 22px;
-
         padding: 35px 6% 65px;
     }
 
@@ -791,24 +1205,20 @@ footer #motion {
 
     .hero h1 {
         grid-area: name;
-
         font-size: clamp(34px, 7.4vw, 64px);
         line-height: .98;
         letter-spacing: -.065em;
-
         margin: 0;
     }
 
     .hero h2 {
         grid-area: degree;
-
         font-size: clamp(17px, 2.8vw, 25px);
         margin: 0;
     }
 
     .hero > div:first-child > p {
         grid-area: description;
-
         max-width: none;
         margin: 0;
     }
@@ -824,7 +1234,6 @@ footer #motion {
 
     .hero .portrait-zone {
         grid-area: portrait;
-
         max-width: 260px;
         margin: auto;
     }
@@ -837,23 +1246,13 @@ footer #motion {
         inset: -24px -20px;
     }
 
-    .hero .photo-id {
-        left: 0;
-        padding: 8px 12px;
-    }
-
-    .hero .photo-id b {
-        font-size: 11px;
-    }
-
     .timeline {
         grid-template-columns: 1fr;
         gap: 20px;
     }
 
     .folders {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .folder {
@@ -866,35 +1265,24 @@ footer #motion {
     }
 }
 
-
 /* ==========================================
-   19. CELULARES — BA MOBILE LAYOUT
+   23. CELULARES
    ========================================== */
 
 @media (max-width: 520px) {
-
-    /* Compensación del menú fijo al navegar */
-
     html {
         scroll-padding-top: 78px;
     }
 
-    /* Menú superior */
-
     aside {
         position: sticky;
-
         top: 0;
         bottom: auto;
-
         width: 100%;
         height: auto;
-
         flex-direction: row;
-
         padding: 7px 9px;
         gap: 6px;
-
         border-right: 0;
         border-bottom: 1px solid var(--line);
     }
@@ -911,9 +1299,7 @@ footer #motion {
     nav {
         flex-direction: row;
         justify-content: space-around;
-
         min-width: 0;
-
         gap: 0;
         margin: 0;
     }
@@ -937,11 +1323,9 @@ footer #motion {
         margin: 0;
     }
 
-    /* Encabezado compacto */
-
     .top {
-        padding: 13px 5%;
         gap: 10px;
+        padding: 10px 5% 8px;
     }
 
     .top .eyebrow {
@@ -951,97 +1335,62 @@ footer #motion {
 
     .top .btn {
         padding: 9px 12px;
-
         min-height: 40px;
-
         gap: 7px;
         font-size: 11px;
-
         white-space: nowrap;
         border-radius: 9px;
-
         flex-shrink: 0;
     }
 
-    /* Nueva distribución de portada */
-
     .hero {
-        grid-template-columns:
-            minmax(0, 1.15fr)
-            minmax(0, .85fr);
-
-        grid-template-areas:
-            "status status"
-            "name portrait"
-            "degree degree"
-            "description description"
-            "actions actions"
-            "location location";
-
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        grid-template-areas: "status status" "name portrait" "degree degree" "description description" "actions actions" "location location";
         column-gap: 14px;
-        row-gap: 18px;
-
-        padding: 22px 6% 45px;
-
         min-height: auto;
         align-items: center;
+        padding: 14px 6% 42px;
+        row-gap: 14px;
     }
-
-    /* Disponibilidad laboral */
 
     .hero .available {
         grid-area: status;
         font-size: 10px;
     }
 
-    /* Nombre junto al retrato */
-
     .hero h1 {
         grid-area: name;
-
-        font-size: clamp(30px, 10vw, 52px);
-        line-height: .98;
-        letter-spacing: -.065em;
-
         margin: 0;
-
         align-self: center;
+        font-size: clamp(36px, 11.5vw, 58px);
+        line-height: .94;
+        letter-spacing: -.075em;
     }
-
-    /* Retrato profesional */
 
     .hero .portrait-zone {
         grid-area: portrait;
-
         width: 100%;
-        max-width: 180px;
         min-width: 0;
-
         margin: 0 auto;
-
         align-self: center;
+        max-width: 195px;
     }
 
     .hero .photo {
         width: 100%;
-
         aspect-ratio: 4 / 5;
-
         object-fit: cover;
         object-position: center 30%;
-
         border-radius: 48% 48% 13px 13px;
     }
 
-    /* Órbitas adaptadas */
-
     .hero .orbit {
-        inset: -9px -7px;
         border-width: 1px;
+        inset: -10px -8px;
     }
 
     .hero .orbit.two {
-        inset: -15px -12px;
+        inset: -17px -13px;
     }
 
     .hero .portrait-zone::before {
@@ -1049,104 +1398,50 @@ footer #motion {
         filter: blur(18px);
     }
 
-    /* Identificador del retrato */
-
-    .hero .photo-id {
-        bottom: -5px;
-
-        left: 0;
-        right: 0;
-
-        width: max-content;
-        max-width: 100%;
-
-        margin: auto;
-
-        padding: 5px 8px;
-
-        border-radius: 7px;
-        text-align: center;
-    }
-
-    .hero .photo-id .eyebrow {
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
-    .hero .photo-id b {
-        font-size: 8px;
-        line-height: 1.4;
-    }
-
-    /* Título profesional */
-
     .hero h2 {
         grid-area: degree;
-
-        font-size: clamp(18px, 4.8vw, 23px);
-        line-height: 1.35;
-        font-weight: 600;
-
         margin: 0;
+        font-size: clamp(19px, 5.1vw, 24px);
+        line-height: 1.28;
+        font-weight: 650;
+        color: #f7f8fc;
     }
-
-    /* Descripción profesional */
 
     .hero > div:first-child > p {
         grid-area: description;
-
-        font-size: 14px;
-        line-height: 1.8;
-
         max-width: none;
         margin: 0;
+        font-size: 14px;
+        line-height: 1.72;
     }
-
-    /* Botones de presentación */
 
     .hero .buttons {
         grid-area: actions;
-
         display: grid;
-
-        grid-template-columns:
-            minmax(0, 1.3fr)
-            minmax(0, 1fr);
-
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
         gap: 10px;
         margin: 0;
     }
 
     .hero .buttons .btn {
         padding: 12px 8px;
-
         min-height: 44px;
-
         gap: 7px;
-
         font-size: 11px;
-
         border-radius: 10px;
         text-align: center;
     }
 
-    /* Identificación académica y ubicación */
-
     .hero > div:first-child > .eyebrow {
         grid-area: location;
-
-        font-size: 9px;
-        letter-spacing: 1.5px;
+        font-size: 8px;
+        letter-spacing: 1.4px;
     }
-
-    /* Ondas de fondo */
 
     .hero .ribbon {
         height: 110px;
         bottom: -20px;
     }
-
-    /* Secciones */
 
     .section {
         padding: 45px 6%;
@@ -1156,8 +1451,6 @@ footer #motion {
         font-size: clamp(29px, 8vw, 39px);
     }
 
-    /* Expedientes */
-
     .folders {
         gap: 8px;
     }
@@ -1165,7 +1458,6 @@ footer #motion {
     .folder {
         padding: 13px 10px;
         min-height: 80px;
-
         font-size: 12px;
     }
 
@@ -1186,13 +1478,9 @@ footer #motion {
         font-size: 32px;
     }
 
-    /* Conocimientos */
-
     .skills {
         grid-template-columns: 1fr;
     }
-
-    /* Contacto y pie de página */
 
     .contact .buttons .btn {
         font-size: 12px;
@@ -1207,18 +1495,100 @@ footer #motion {
         gap: 10px;
     }
 
-    footer #motion {
-        float: none !important;
+    .ba-profile-intro {
+        margin-bottom: 24px;
+    }
+
+    .ba-profile-intro p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .ba-security {
+        padding: 21px 17px;
+        border-radius: 18px;
+    }
+
+    .ba-security-header {
+        gap: 12px;
+    }
+
+    .ba-security-icon {
+        width: 49px;
+        height: 49px;
+        border-radius: 14px;
+    }
+
+    .ba-security-icon svg {
+        width: 29px;
+        height: 29px;
+    }
+
+    .ba-focus-label {
+        font-size: 8px;
+        letter-spacing: .8px;
+    }
+
+    .ba-security h3 {
+        font-size: clamp(21px, 6.8vw, 30px);
+        margin: 5px 0;
+    }
+
+    .ba-security-subtitle {
+        font-size: 11px;
+    }
+
+    .ba-security > p {
+        font-size: 13px;
+        margin: 20px 0 12px;
+    }
+
+    .ba-monitor {
+        height: 65px;
+    }
+
+    .ba-security-status {
+        font-size: 10px;
+    }
+
+    .ba-other-heading {
+        margin: 26px 0 12px;
+    }
+
+    .ba-other-heading .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .ba-opportunities {
+        gap: 10px;
+    }
+
+    .ba-area {
+        padding: 16px 12px;
+        border-radius: 14px;
+    }
+
+    .ba-area svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .ba-area h3 {
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    .ba-area p {
+        font-size: 11px;
     }
 }
 
-
 /* ==========================================
-   20. CELULARES DE ANCHO REDUCIDO
+   24. CELULARES DE ANCHO REDUCIDO
    ========================================== */
 
 @media (max-width: 350px) {
-
     aside {
         gap: 4px;
         padding: 7px 6px;
@@ -1245,15 +1615,7 @@ footer #motion {
     }
 
     .hero h1 {
-        font-size: clamp(26px, 10vw, 35px);
-    }
-
-    .hero .photo-id {
-        padding: 4px 5px;
-    }
-
-    .hero .photo-id b {
-        font-size: 7px;
+        font-size: clamp(28px, 10.5vw, 38px);
     }
 
     .hero .buttons {
@@ -1267,100 +1629,20 @@ footer #motion {
     .folder {
         font-size: 11px;
     }
-}
-
-
-/* Control de desplazamiento accesible */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-}
-
-/* ==========================================
-   FIN — BA GLOBAL CSS V1.2.1
-   ========================================== */
-/* ==========================================
-   BA — HOTFIX FINAL MOBILE V1.2.2
-   Ajustes visuales finales para publicación
-   ========================================== */
-
-@media (max-width: 520px) {
-
-    /* Menos aire arriba */
-    .top {
-        padding: 10px 5% 8px;
-    }
-
-    /* Hero más compacto */
-    .hero {
-        padding: 14px 6% 42px;
-        row-gap: 14px;
-    }
-
-    /* Nombre más protagonista */
-    .hero h1 {
-        font-size: clamp(36px, 11.5vw, 58px);
-        line-height: .94;
-        letter-spacing: -.075em;
-    }
-
-    /* Título profesional con más fuerza */
-    .hero h2 {
-        font-size: clamp(19px, 5.1vw, 24px);
-        line-height: 1.28;
-        font-weight: 650;
-        color: #f7f8fc;
-    }
-
-    /* Foto con más presencia */
-    .hero .portrait-zone {
-        max-width: 195px;
-    }
-
-    /* Órbitas un poco mejor proporcionadas */
-    .hero .orbit {
-        inset: -10px -8px;
-    }
-
-    .hero .orbit.two {
-        inset: -17px -13px;
-    }
-
-    /* Etiqueta más discreta */
-    .hero .photo-id {
-        bottom: 4px;
-        padding: 4px 7px;
-        border-radius: 6px;
-    }
-
-    .hero .photo-id .eyebrow {
-        font-size: 6px;
-        letter-spacing: .9px;
-    }
-
-    .hero .photo-id b {
-        font-size: 7px;
-        line-height: 1.25;
-    }
-
-    /* Descripción un poco más compacta */
-    .hero > div:first-child > p {
-        font-size: 14px;
-        line-height: 1.72;
-    }
-
-    /* Ubicación más limpia */
-    .hero > div:first-child > .eyebrow {
-        font-size: 8px;
-        letter-spacing: 1.4px;
-    }
-}
-
-@media (max-width: 350px) {
-    .hero h1 {
-        font-size: clamp(28px, 10.5vw, 38px);
-    }
 
     .hero .portrait-zone {
         max-width: 170px;
     }
 }
+
+/* ==========================================
+   25. DESPLAZAMIENTO ACCESIBLE
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* FIN — BA GLOBAL CSS V1.2.6 CONSOLIDADO */

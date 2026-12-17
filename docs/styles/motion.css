@@ -465,3 +465,94 @@ nav a:active {
     }
 }
 
+
+/* ==========================================
+   BA V1.2.6 — PROFILE MOTION
+   ========================================== */
+
+.ba-security-icon {
+    animation: ba-shield-glow 4s ease-in-out infinite;
+}
+
+.ba-monitor-scan {
+    animation: ba-scan 4s linear infinite;
+}
+
+.ba-monitor-line {
+    animation: ba-signal 3s ease-in-out infinite;
+}
+
+.ba-security-status span {
+    animation: ba-status 3s ease-in-out infinite;
+}
+
+.ba-area svg {
+    animation: ba-area-glow 5s ease-in-out infinite;
+}
+
+.ba-area:nth-child(2) svg {
+    animation-delay: .7s;
+}
+
+.ba-area:nth-child(3) svg {
+    animation-delay: 1.4s;
+}
+
+.ba-area:nth-child(4) svg {
+    animation-delay: 2.1s;
+}
+
+@keyframes ba-shield-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px #68e4f415;
+    }
+    50% {
+        box-shadow: 0 0 25px #68e4f445;
+    }
+}
+
+@keyframes ba-scan {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(560%);
+    }
+}
+
+@keyframes ba-signal {
+    0%, 100% {
+        opacity: .7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes ba-area-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 2px var(--area-glow));
+    }
+    50% {
+        filter: drop-shadow(0 0 8px var(--area-color));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ba-monitor-scan {
+        animation: none;
+        opacity: .35;
+    }
+
+    .ba-security-icon,
+    .ba-monitor-line,
+    .ba-area svg,
+    .ba-security-status span {
+        animation: none;
+    }
+
+}
+
+/* FIN — PROFILE MOTION */
+

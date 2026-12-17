@@ -1,0 +1,381 @@
+/* ==========================================
+   BA V1.2.10 — ARCHIVO DE PROYECTOS
+   Estilos consolidados y galerías responsivas
+   ========================================== */
+
+/* 01. CONTENEDOR DEL EXPEDIENTE */
+
+#proyectos .ba-project {
+    padding: clamp(16px, 2vw, 26px);
+    border-color: color-mix(
+        in srgb,
+        var(--project-accent) 28%,
+        transparent
+    );
+}
+
+.ba-project-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 48fr)
+        minmax(0, 52fr);
+
+    gap: clamp(18px, 2vw, 28px);
+    align-items: start;
+
+    animation: ba-project-in .35s ease both;
+}
+
+/* 02. CONTENIDO PROFESIONAL */
+
+.ba-project-type {
+    color: var(--project-accent);
+    letter-spacing: 1.2px;
+}
+
+.ba-project-copy {
+    min-width: 0;
+}
+
+.ba-project-copy h3 {
+    margin: 7px 0 8px;
+    font-size: clamp(25px, 2.8vw, 36px);
+}
+
+.ba-project-copy p {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 6px 0 9px;
+}
+
+.ba-project-copy h4 {
+    font-size: 13px;
+    margin: 12px 0 5px;
+    color: var(--project-accent);
+}
+
+.ba-project-copy ul {
+    padding-left: 18px;
+    margin: 0;
+
+    color: var(--mut);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ba-project-copy li::marker {
+    color: var(--project-accent);
+}
+
+/* 03. HERRAMIENTAS UTILIZADAS */
+
+.ba-project-copy .ba-tool-level {
+    font-size: 12px;
+    color: var(--mut);
+    margin: 0 0 6px;
+}
+
+.ba-project-copy .tags {
+    margin-top: 0;
+    gap: 6px;
+}
+
+.ba-project-copy .tag {
+    padding: 3px 9px;
+    font-size: 11px;
+}
+
+.ba-project-link {
+    margin-top: 12px;
+    padding: 9px 15px;
+    font-size: 12px;
+}
+
+/* 04. GALERÍA PRINCIPAL */
+
+.ba-evidence {
+    margin: 0;
+    min-width: 0;
+}
+
+.ba-evidence-main {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: clamp(260px, 40vh, 420px);
+
+    background: #090e18;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.ba-evidence-main img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 05. FUNDACIÓN MSUD CHILE */
+
+.ba-project[data-project="0"] .ba-evidence-main {
+    background: #f7f5ef;
+}
+
+.ba-project[data-project="0"] .ba-evidence-main img {
+    object-fit: contain;
+    object-position: top center;
+}
+
+/* 06. CALCULADORA ANDROID */
+
+.ba-project[data-project="1"] .ba-evidence-main {
+    height: clamp(300px, 44vh, 460px);
+
+    background: radial-gradient(
+        ellipse at center,
+        #23304b,
+        #090e18 75%
+    );
+}
+
+.ba-project[data-project="1"] .ba-evidence-thumbs {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.ba-project[data-project="1"] .ba-evidence-thumbs img {
+    height: 76px;
+}
+
+/* 07. VAREKTA BODEGA */
+
+.ba-project[data-project="2"] .ba-evidence-main {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.ba-project[data-project="2"] .ba-evidence-main img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+}
+
+/* 08. MINIATURAS Y EVIDENCIAS */
+
+.ba-evidence figcaption {
+    font-size: 11px;
+    color: var(--project-accent);
+    margin: 6px 0 9px;
+}
+
+.ba-evidence-thumbs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 7px;
+}
+
+.ba-evidence-thumbs button {
+    min-width: 0;
+    padding: 4px;
+
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+    background: #10141f;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        transform .2s;
+}
+
+.ba-evidence-thumbs button[aria-pressed="true"] {
+    border-color: var(--project-accent);
+
+    box-shadow: 0 0 12px color-mix(
+        in srgb,
+        var(--project-accent) 22%,
+        transparent
+    );
+}
+
+.ba-evidence-thumbs img {
+    display: block;
+
+    width: 100%;
+    height: clamp(50px, 7vh, 74px);
+
+    object-fit: contain;
+    object-position: center;
+
+    background: #090e18;
+    border-radius: 4px;
+}
+
+.ba-evidence-thumbs span {
+    display: block;
+
+    font-size: 10px;
+    line-height: 1.35;
+
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.ba-evidence small,
+.ba-soc-flow small {
+    display: block;
+
+    color: var(--mut);
+    font-size: 11px;
+    line-height: 1.5;
+
+    margin-top: 9px;
+}
+
+@media (hover: hover) {
+    .ba-evidence-thumbs button:hover {
+        transform: translateY(-2px);
+        border-color: var(--project-accent);
+    }
+}
+
+/* 09. LABORATORIO SOC N1 */
+
+.ba-soc-flow {
+    padding: 18px;
+
+    border: 1px solid #ec8eda55;
+    border-radius: 16px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 0,
+            #ec8eda16,
+            transparent 80%
+        ),
+        #10141f;
+}
+
+.ba-soc-flow > div {
+    padding: 10px;
+    margin-top: 9px;
+
+    border-left: 2px solid var(--project-accent);
+    background: #ec8eda0a;
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+/* 10. ANIMACIONES */
+
+@keyframes ba-project-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 11. ESCRITORIO */
+
+@media (min-width: 1001px) {
+
+    #proyectos {
+        padding-top: 18px;
+        padding-bottom: 26px;
+    }
+
+    #proyectos h2 {
+        font-size: clamp(34px, 4vw, 52px);
+        margin: 5px 0 8px;
+    }
+
+    #proyectos > p {
+        margin: 0 0 10px;
+    }
+
+    #proyectos .folders {
+        margin-top: 10px;
+    }
+
+    #proyectos .folder {
+        min-height: 64px;
+        padding: 10px 12px;
+    }
+
+    #proyectos .folder small {
+        margin-bottom: 5px;
+    }
+}
+
+/* 12. TABLETS */
+
+@media (max-width: 1000px) {
+
+    .ba-project-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ba-evidence-main {
+        height: clamp(260px, 45vh, 420px);
+    }
+}
+
+/* 13. CELULARES */
+
+@media (max-width: 520px) {
+
+    .ba-project-copy p,
+    .ba-project-copy ul {
+        font-size: 13px;
+    }
+
+    .ba-evidence-main {
+        height: 260px;
+    }
+
+    .ba-evidence-thumbs {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ba-evidence-thumbs img {
+        height: 72px;
+    }
+
+    .ba-project[data-project="1"] .ba-evidence-main {
+        height: 380px;
+    }
+
+    .ba-project[data-project="1"] .ba-evidence-thumbs {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .ba-soc-flow {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ba-project-layout {
+        animation: none;
+    }
+}
+
+/* FIN — BA PROJECTS V1.2.10 */
